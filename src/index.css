@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  /* Custom scrollbar styling */
+  scrollbar-width: thin; /* For Firefox */
+  scrollbar-color: var(--primary) var(--surface); /* For Firefox */
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Webkit (Chrome, Safari, Edge) scrollbar styling */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface); /* Background of the scrollbar track */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--primary); /* Color of the scrollbar thumb */
+  border-radius: 10px;
+  border: 3px solid var(--surface); /* Padding around the thumb */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--secondary); /* Color of the scrollbar thumb on hover */
+}
+
+/* Define CSS variables for theme colors for scrollbar */
+:root {
+  --primary: #E25B27;
+  --secondary: #FFD83B;
+  --surface: #FFFFFF;
+}
+
+/* Custom utility for hiding scrollbar */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
