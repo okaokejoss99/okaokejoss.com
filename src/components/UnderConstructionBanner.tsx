@@ -30,7 +30,7 @@ const UnderConstructionBanner = () => {
       <span className="font-bold text-[0.6rem] lg:text-[0.9rem] uppercase tracking-wider flex items-center lg:justify-center">
     <img src="https://openmoji.org/php/download_asset.php?type=emoji&emoji_hexcode=1F64F&emoji_variant=color" className='w-6 hidden sm:inline-block mr-2' />
     {/* Tambahkan tracking-widest di sini */}
-    <p className="tracking-widest">Under Construction</p> 
+    <p className="tracking-widest">Frequently Updated</p> 
     {/* <PrayingHandsSVG /> */}
     <img src="https://openmoji.org/php/download_asset.php?type=emoji&emoji_hexcode=1F64F&emoji_variant=color" className='w-6 ml-2' />
 </span>

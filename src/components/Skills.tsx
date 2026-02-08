@@ -11,34 +11,86 @@ const Skills = () => {
 
   const skillsCategories = [
     {
-      category: "Pemasaran Digital",
+      category: "Digital Marketing Strategy",
       icon: Megaphone,
-      skills: ["SEO", "SEM (Google Ads)", "Social Media Marketing", "Email Marketing", "Content Marketing", "CRO (Optimasi Konversi)", "Branding Marketing", "Strategi Pemasaran Terpadu (Offline & Digital)"] // Added new skills
+      skills: [
+        "SEO Strategy",
+        "SEM & Google Ads",
+        "Social Media Marketing",
+        "Email Marketing",
+        "Content Marketing",
+        "Performance Marketing",
+        "Growth Marketing",
+        "Marketing Funnel Strategy"
+      ]
     },
     {
-      category: "Pengembangan Web & E-commerce",
+      category: "E-commerce & Business Solutions",
       icon: ShoppingCart,
-      skills: ["React", "Next.js", "TypeScript", "Node.js", "Shopify Development", "WooCommerce", "API Integrations"]
+      skills: [
+        "E-Commerce Optimization",
+        "Marketplace Strategy",
+        "Conversion Rate Optimization (CRO)",
+        "Customer Acquisition Strategy",
+        "Funnel Optimization",
+        "Retargeting & Remarketing",
+        "Business Strategy"
+      ]
     },
     {
-      category: "Analisis Data & Wawasan",
+      category: "Data Analytics & Insights",
       icon: BarChart2,
-      skills: ["Google Analytics", "Google Tag Manager", "Data Visualization", "A/B Testing", "Market Research"]
+      skills: [
+        "Google Analytics",
+        "Google Tag Manager",
+        "Data Analysis",
+        "KPI & Metrics Tracking",
+        "Dashboard Reporting",
+        "A/B Testing",
+        "Customer Behavior Analysis",
+        "Marketing Attribution"
+      ]
     },
     {
-      category: "Alat & Platform Bisnis",
+      category: "Tools & Platforms",
       icon: Briefcase,
-      skills: ["CRM Software", "Marketing Automation", "Project Management (Jira, Asana)", "Google Workspace", "Microsoft 365"]
+      skills: [
+        "WordPress / CMS Management",
+        "Google Data Studio",
+        "Facebook Ads Manager",
+        "TikTok Ads / Meta Ads",
+        "Marketing Automation",
+        "Project Management Tools",
+        "Notion",
+        "Slack / Teams"
+      ]
     },
     {
-      category: "Desain & Pengalaman Pengguna",
+      category: "Design & User Experience",
       icon: Palette,
-      skills: ["UI/UX Design Principles", "Wireframing", "Adobe Illustrator", "User Journey Mapping", "Responsive Design"]
+      skills: [
+        "UI/UX Design Principles",
+        "Landing Page Optimization",
+        "Creative Digital Content",
+        "Adobe Illustrator",
+        "User Journey Mapping",
+        "Responsive Design",
+        "Wireframing"
+      ]
     },
     {
-      category: "Keterampilan Bisnis & Komunikasi",
+      category: "Business & Soft Skills",
       icon: Users,
-      skills: ["Strategi Bisnis", "Manajemen Proyek", "Komunikasi Klien", "Penulisan Teknis", "Presentasi"]
+      skills: [
+        "Strategic Planning",
+        "Project Management",
+        "Stakeholder Management",
+        "Client Communication",
+        "Leadership",
+        "Critical Thinking",
+        "Problem Solving",
+        "Team Collaboration"
+      ]
     }
   ];
 

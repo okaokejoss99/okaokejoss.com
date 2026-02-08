@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Phone, Mail, MapPin, Linkedin, Github, Twitter } from 'lucide-react'; // Updated icon
@@ -8,6 +8,51 @@ const Contact = () => {
     triggerOnce: true,
     threshold: 0.2,
   });
+
+  // State untuk menyimpan nilai form
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+
+  // Handler untuk update form data
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [id]: value
+    }));
+  };
+
+  // Handler untuk submit form
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    
+    // Validasi form
+    if (!formData.name || !formData.email || !formData.message) {
+      alert('Mohon lengkapi semua field!');
+      return;
+    }
+
+    // Validasi email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      alert('Format email tidak valid!');
+      return;
+    }
+
+    // Proses submit (misalnya kirim ke API)
+    console.log('Form submitted:', formData);
+    alert('Pesan berhasil dikirim!');
+    
+    // Reset form setelah berhasil submit
+    setFormData({
+      name: '',
+      email: '',
+      message: ''
+    });
+  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -84,12 +129,14 @@ const Contact = () => {
           {/* Contact Form */}
           <motion.div className="bg-surface p-8 md:p-10 rounded-2xl shadow-lg border border-border" variants={formItemVariants}>
             <h3 className="text-2xl font-bold text-text mb-6">Kirim Pesan kepada Saya</h3>
-            <form className="space-y-6">
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <motion.div variants={itemVariants}>
                 <label htmlFor="name" className="sr-only">Nama Anda</label>
                 <input
                   type="text"
                   id="name"
+                  value={formData.name}
+                  onChange={handleChange}
                   placeholder="Nama Anda"
                   className="w-full px-5 py-3 border border-border bg-background rounded-xl shadow-sm focus:ring-primary focus:border-primary text-text placeholder-textSecondary"
                   required
@@ -100,6 +147,8 @@ const Contact = () => {
                 <input
                   type="email"
                   id="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   placeholder="Email Anda"
                   className="w-full px-5 py-3 border border-border bg-background rounded-xl shadow-sm focus:ring-primary focus:border-primary text-text placeholder-textSecondary"
                   required
@@ -110,6 +159,8 @@ const Contact = () => {
                 <textarea
                   id="message"
                   rows={4}
+                  value={formData.message}
+                  onChange={handleChange}
                   placeholder="Pesan Anda"
                   className="w-full px-5 py-3 border border-border bg-background rounded-xl shadow-sm focus:ring-primary focus:border-primary text-text placeholder-textSecondary"
                   required

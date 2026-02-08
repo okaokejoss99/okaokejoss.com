@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Megaphone, ShoppingCart, Target, BarChart2, FileText, Lightbulb, Brush } from 'lucide-react'; // Added Brush icon
-import toast from 'react-hot-toast'; // Import toast
+import { Megaphone, ShoppingCart, Target, BarChart2, FileText, Lightbulb } from 'lucide-react';
 
 const Services = () => {
   const [ref, inView] = useInView({
@@ -10,62 +9,81 @@ const Services = () => {
     threshold: 0.1,
   });
 
-  const showUnderConstructionToast = (e: React.MouseEvent) => {
-    e.preventDefault(); // Prevent default link behavior
-    toast.info("Under Construction", {
-      style: {
-        background: '#262626',
-        color: '#FFFFFF',
-      },
-      iconTheme: {
-        primary: '#9E7FFF',
-        secondary: '#FFFFFF',
-      },
-    });
-  };
-
   const services = [
     {
-      icon: Megaphone,
-      title: "Strategi Pemasaran Digital",
-      description: "Mengembangkan strategi pemasaran digital yang komprehensif untuk meningkatkan visibilitas dan konversi bisnis Anda.",
-      features: ["SEO & SEM", "Media Sosial", "Email Marketing"]
-    },
-    {
-      icon: ShoppingCart,
-      title: "Pengembangan Web & E-commerce",
-      description: "Membangun situs web dan platform e-commerce yang responsif, aman, dan dioptimalkan untuk penjualan.",
-      features: ["React/Next.js", "Shopify/WooCommerce", "Integrasi Pembayaran"]
+      icon: Lightbulb,
+      title: "Digital Marketing Consultant",
+      description: "Membantu bisnis merancang, mengevaluasi, dan mengoptimalkan strategi pemasaran digital berbasis data, funnel, dan performa untuk pertumbuhan bisnis yang terukur.",
+      features: [
+        "Digital Business Strategy",
+        "Marketing Funnel Strategy",
+        "SEO & SEM Strategy",
+        "Performance Evaluation",
+        "Market Research & Analysis",
+        "Stakeholder Communication"
+      ]
     },
     {
       icon: Target,
-      title: "Optimasi Konversi (CRO)",
-      description: "Menganalisis perilaku pengguna dan mengimplementasikan perubahan untuk meningkatkan rasio konversi situs web Anda.",
-      features: ["A/B Testing", "Analisis UX", "Personalisasi"]
+      title: "Digital Marketing Execution",
+      description: "Mengeksekusi proyek digital marketing dari awal hingga selesai dengan implementasi kampanye, optimasi konversi, dan tracking performa yang komprehensif.",
+      features: [
+        "SEO & Google Ads Implementation",
+        "Social Media Marketing & Ads",
+        "Email Marketing Campaign",
+        "E-Commerce Optimization",
+        "Content Marketing",
+        "Analytics & Reporting"
+      ]
     },
     {
       icon: BarChart2,
-      title: "Analisis Data & Pelaporan",
-      description: "Mengumpulkan, menganalisis, dan menyajikan data bisnis yang relevan untuk pengambilan keputusan strategis.",
-      features: ["Google Analytics", "Dashboard Kustom", "Wawasan Bisnis"]
+      title: "Digital Project Takeover",
+      description: "Mengambil alih dan memperbaiki proyek digital yang bermasalah atau tidak optimal melalui audit menyeluruh, fixing issues, dan performance recovery strategy.",
+      features: [
+        "Digital Marketing Audit",
+        "SEO & SEM Performance Audit",
+        "Conversion Funnel Fix",
+        "Campaign Optimization",
+        "Analytics Issue Resolution",
+        "Performance Recovery"
+      ]
+    },
+    {
+      icon: ShoppingCart,
+      title: "E-Commerce & Marketplace Strategy",
+      description: "Mengembangkan strategi e-commerce dan marketplace yang efektif untuk meningkatkan penjualan, optimasi produk, dan customer acquisition.",
+      features: [
+        "E-Commerce Optimization",
+        "Marketplace Strategy",
+        "Product Listing Optimization",
+        "Conversion Rate Optimization",
+        "Customer Journey Mapping"
+      ]
+    },
+    {
+      icon: Megaphone,
+      title: "Integrated Marketing Strategy",
+      description: "Merancang strategi pemasaran terintegrasi yang menggabungkan pendekatan offline dan digital untuk mencapai target bisnis secara holistik.",
+      features: [
+        "Offline & Digital Integration",
+        "Brand Strategy",
+        "Multi-Channel Marketing",
+        "Customer Acquisition Strategy",
+        "Marketing Planning"
+      ]
     },
     {
       icon: FileText,
-      title: "Manajemen Konten & SEO",
-      description: "Mengembangkan strategi konten yang kuat dan mengoptimalkan situs web Anda untuk peringkat mesin pencari yang lebih tinggi.",
-      features: ["Strategi Konten", "Keyword Research", "Optimasi On-Page"]
-    },
-    {
-      icon: Lightbulb,
-      title: "Konsultasi Strategi Digital",
-      description: "Memberikan panduan ahli untuk mengembangkan dan menyempurnakan strategi digital bisnis Anda.",
-      features: ["Audit Digital", "Perencanaan Roadmap", "Pelatihan Tim"]
-    },
-    {
-      icon: Brush, // New icon for design services
-      title: "Desain Grafis & Prototyping",
-      description: "Menciptakan desain visual yang menarik dan fungsional untuk branding, pemasaran, dan pengembangan produk.",
-      features: ["Desain Logo", "Desain Poster", "Desain Produk", "Prototyping UI/UX"]
+      title: "Business Development Consulting",
+      description: "Memberikan konsultasi strategis untuk pengembangan bisnis, ekspansi pasar, dan peningkatan profitabilitas melalui analisis mendalam dan perencanaan strategis.",
+      features: [
+        "Business Strategy Planning",
+        "Market Analysis",
+        "Competitive Analysis",
+        "Growth Strategy",
+        "Risk Assessment"
+      ]
     }
   ];
 
@@ -191,17 +209,6 @@ const Services = () => {
                     </motion.span>
                   ))}
                 </motion.div>
-                
-                <motion.a
-                  href="#"
-                  title="Under Construction"
-                  onClick={showUnderConstructionToast} // Add onClick handler
-                  className="mt-6 px-6 py-2 bg-primary text-white rounded-full hover:bg-secondary transition-colors duration-300 opacity-0 group-hover:opacity-100"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  Pelajari Lebih Lanjut
-                </motion.a>
               </motion.div>
             </motion.div>
           ))}
